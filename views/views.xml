@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+
+    <!-- VISTAS -->
+    <record id="view_fruteria_fruta_tree" model="ir.ui.view">
+      <field name="name">fruteria.fruta.tree</field>
+      <field name="model">fruteria.fruta</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+          <field name="precioo"/>
+          <field name="stock"/>
+        </tree>
+      </field>
+    </record>
+
+    <record id="view_fruteria_fruta_form" model="ir.ui.view">
+      <field name="name">fruteria.fruta.form</field>
+      <field name="model">fruteria.fruta</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="precio"/>
+              <field name="stock"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="view_fruteria_fruta_search" model="ir.ui.view">
+      <field name="name">fruteria.fruta.search</field>
+      <field name="model">fruteria.fruta</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="name"/>
+          <filter string="Con stock" name="con_stock" domain="[('stock','>',0)]"/>
+          <group expand="0" string="Agrupar por">
+            <filter string="Stock" name="group_by_stock" context="{'group_by':'stock'}"/>
+          </group>
+        </search>
+      </field>
+    </record>
+
+    <!-- ACTIONS -->
+    <record id="action_fruteria_fruta" model="ir.actions.act_window">
+      <field name="name">Frutas</field>
+      <field name="res_model">fruteria.fruta</field>
+      <field name="view_mode">form,tree</field>
+      <field name="search_view_id" ref="view_fruteria_fruta_search"/>
+    </record>
+
+    <!-- MENUS -->
+    <menuitem id="fruteria_menu_root" name="Fruteria"/>
+    <menuitem id="fruteria_menu_fruta" name="Fruta" parent="fruteria_menu_root" action="action_fruteria_fruta"/>
+
+  </data>
+</odoo>
